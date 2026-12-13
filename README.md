@@ -18,7 +18,9 @@ npm run dev
 
 Open the local URL printed in the terminal (normally <http://localhost:4173>). If that port is occupied, Vite selects the next available port. In PowerShell, use `npm.cmd install` and `npm.cmd run dev` if `npm` is blocked by script policy. Create a production build with `npm run build`; preview it locally with `npm run preview`.
 
-The React dashboard filters and sorts the inventory, shows platform counts and floor distributions, and visualizes the TV9 Hindi audience split. Its reusable controls use a shadcn/ui inspired design. Reach is shown per row and is never summed because overlap and measurement definitions are unknown.
+The React dashboard filters and sorts the inventory, shows platform counts and floor distributions, and visualizes the TV9 Hindi audience split. Reusable UI primitives follow the shadcn/ui component pattern and use Radix UI for accessible dialogs and selects. Reach is shown per row and is never summed because overlap and measurement definitions are unknown.
+
+Use **Upload data** in the header to load another inventory CSV for the current browser session. The uploader previews the row count and validates publisher and numeric floor values before replacing the table data. It supports the cleaned inventory columns and the supplied raw assignment columns; optional fields are marked `Not supplied`. Uploaded rows are treated as unverified. The TV9 Hindi audience panel continues to use the supplied audience split.
 
 ## Run
 
@@ -44,6 +46,8 @@ The script standardizes labels and language separators, adds quality flags, and 
 - `data/audience_split_review.csv` — supplied TV9 Hindi audience split with arithmetic checks.
 - `scripts/clean-inventory.mjs` — runnable helper.
 - `AI_USAGE.md` — AI assistance disclosure.
+
+The main UI is split across `web/App.jsx`, `web/components/`, and `web/components/ui/`; CSV parsing and upload normalization live in `web/lib/csv.js`.
 
 ## Important limits
 

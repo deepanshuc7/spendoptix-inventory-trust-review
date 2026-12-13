@@ -1,0 +1,29 @@
+import React from 'react';
+import { AlertCircle, ChevronDown, ChevronRight, Filter, Search } from 'lucide-react';
+import { Badge } from './ui/badge';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
+import { Input } from './ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
+
+function FilterSelect({ label, value, onChange, options, placeholder }) {
+  const items = options.map(option => typeof option === 'string' ? { value: option, label: option } : option);
+  return <Select value={value || 'all'} onValueChange={next => onChange(next === 'all' ? '' : next)}><SelectTrigger aria-label={label}><SelectValue placeholder={placeholder} /></SelectTrigger><SelectContent><SelectItem value="all">{placeholder}</SelectItem>{items.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select>;
+}
+
+export function InventoryTable({ rows, total, reviewCount, error, query, setQuery, platform, setPlatform, platforms, media, setMedia, mediaTypes, quality, setQuality, sort, setSort, expanded, setExpanded, reset, dataName }) {
+  return <section className="catalog"><div className="catalog-heading"><div><div className="section-eyebrow">INVENTORY CATALOG</div><h2>All inventory <Badge variant="secondary" className="count-chip">{rows.length}</Badge></h2></div><div className="catalog-actions">{dataName && <span className="current-data">{dataName}</span>}<Button variant="outline" size="sm" onClick={reset}><Filter size={14} /> Reset filters</Button></div></div>
+    <Card className="table-card"><div className="filter-bar"><label className="search-box"><Search size={16} /><span className="sr-only">Search publisher or language</span><Input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search publisher or language..." /></label>
+      <FilterSelect label="Platform" value={platform} onChange={setPlatform} options={platforms} placeholder="All platforms" />
+      <FilterSelect label="Media type" value={media} onChange={setMedia} options={mediaTypes} placeholder="All media types" />
+      <FilterSelect label="Review status" value={quality} onChange={setQuality} options={[{ value: 'review', label: 'Needs review' }, { value: 'clear', label: 'No flags' }]} placeholder="Any status" />
+      <FilterSelect label="Sort inventory" value={sort} onChange={setSort} options={[{ value: 'source_row', label: 'Source order' }, { value: 'floor_asc', label: 'Floor: low to high' }, { value: 'floor_desc', label: 'Floor: high to low' }, { value: 'reach_desc', label: 'Reach: high to low' }]} placeholder="Source order" />
+    </div><div className="table-toolbar"><span>Showing <strong>{rows.length}</strong> of {total} inventory rows <span className="toolbar-divider">·</span> {reviewCount} need review</span><span className="selection-hint"><ChevronRight size={13} /> Expand a row to inspect data quality</span></div>
+      {error ? <div className="empty-state error-state"><AlertCircle size={19} /><strong>Couldn’t load the sample inventory.</strong><span>Start the app from the repository root with <code>npm run dev</code>.</span></div> : !rows.length ? <div className="empty-state"><Search size={20} /><strong>No inventory matches these filters.</strong><span>Try adjusting or resetting your filters.</span></div> : <Table><TableHeader><TableRow><TableHead>Publisher / property</TableHead><TableHead>Platform</TableHead><TableHead>Media</TableHead><TableHead className="number">Reach, M</TableHead><TableHead className="number">Floor CPM</TableHead><TableHead>Language</TableHead><TableHead>Data status</TableHead><TableHead /></TableRow></TableHeader><TableBody>{rows.map(row => {
+        const flagged = row.quality_flags !== 'NONE'; const isExpanded = expanded === row.source_row;
+        return <React.Fragment key={`${row.source_row}-${row.publisher}`}><TableRow className="inventory-row" onClick={() => setExpanded(isExpanded ? null : row.source_row)}><TableCell><strong className="publisher">{row.publisher}</strong><span className="property-source">{row.source_label}</span></TableCell><TableCell><Badge variant="outline" className="platform-badge">{row.platform_type}</Badge></TableCell><TableCell>{row.media_type}</TableCell><TableCell className="number">{Number(row.reach_m_source || 0).toLocaleString('en-IN', { maximumFractionDigits: 1 })}</TableCell><TableCell className="number">₹{Number(row.floor_cpm_inr || 0).toLocaleString('en-IN', { maximumFractionDigits: 1 })}</TableCell><TableCell className="language">{row.languages_source.split('|').join(', ')}</TableCell><TableCell><Badge variant={flagged ? 'warning' : 'success'}><span />{flagged ? 'Needs review' : 'No flags'}</Badge></TableCell><TableCell><Button variant="ghost" size="icon" className="row-toggle" aria-label={`${isExpanded ? 'Collapse' : 'Expand'} details for ${row.publisher}`} onClick={e => { e.stopPropagation(); setExpanded(isExpanded ? null : row.source_row); }}>{isExpanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</Button></TableCell></TableRow>{isExpanded && <TableRow className="detail-row"><TableCell colSpan="8"><div className="detail-content"><div><span className="detail-label">Data quality</span>{flagged ? <div className="flag-list">{row.quality_flags.split('|').map(flag => <Badge variant="warning" key={flag} className="flag-chip">{flag.replaceAll('_', ' ').toLowerCase()}</Badge>)}</div> : <p>No automated flags; record remains unverified.</p>}<p>Status: {row.review_status}</p></div><div><span className="detail-label">Missing targeting / provenance</span><p>Region: {row.region} · Age: {row.age} · Gender: {row.gender}<br />Reach method: {row.reach_method} · As of: {row.as_of}</p></div></div></TableCell></TableRow>}</React.Fragment>;
+      })}</TableBody></Table>}
+    </Card>
+  </section>;
+}

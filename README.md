@@ -2,18 +2,6 @@
 
 This take-home contains a short PM response, the supplied sample rows, a cleaned/annotated CSV, and a dependency-free JavaScript cleanup script.
 
-## Open the dashboard
-
-Start the local server from the repository root:
-
-```sh
-npm run dev
-```
-
-Then open <http://localhost:4173>. On Windows PowerShell, if `npm run dev` is blocked by script policy, use `npm.cmd run dev` or `node scripts/serve.mjs`.
-
-The dashboard filters and sorts the inventory, shows platform counts and floor distributions, and visualizes the TV9 Hindi audience split. Reach is shown per row and is never summed because overlap and measurement definitions are unknown.
-
 ## Run
 
 Requires Node.js 18 or newer. From the repository root:

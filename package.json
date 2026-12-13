@@ -5,9 +5,17 @@
   "type": "module",
   "scripts": {
     "clean": "node scripts/clean-inventory.mjs",
-    "dev": "node scripts/serve.mjs"
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19"
   }
 }

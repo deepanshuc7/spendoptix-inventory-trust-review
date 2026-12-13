@@ -1,22 +1,28 @@
 # SpendOptix inventory trust review
 
-This take-home contains a short PM response, the supplied sample rows, a cleaned/annotated CSV, and a dependency-free JavaScript cleanup script.
+This take-home contains a short PM response, the supplied sample rows, a cleaned/annotated CSV, a JavaScript cleanup script, and a React dashboard.
 
 ## Open the dashboard
 
-Start the local server from the repository root:
+Install the dashboard dependencies once from the repository root:
+
+```sh
+npm install
+```
+
+Then start the Vite development server:
 
 ```sh
 npm run dev
 ```
 
-Then open <http://localhost:4173>. On Windows PowerShell, if `npm run dev` is blocked by script policy, use `npm.cmd run dev` or `node scripts/serve.mjs`.
+Open the local URL printed in the terminal (normally <http://localhost:4173>). If that port is occupied, Vite selects the next available port. In PowerShell, use `npm.cmd install` and `npm.cmd run dev` if `npm` is blocked by script policy. Create a production build with `npm run build`; preview it locally with `npm run preview`.
 
-The dashboard filters and sorts the inventory, shows platform counts and floor distributions, and visualizes the TV9 Hindi audience split. Reach is shown per row and is never summed because overlap and measurement definitions are unknown.
+The React dashboard filters and sorts the inventory, shows platform counts and floor distributions, and visualizes the TV9 Hindi audience split. Its reusable controls use a shadcn/ui inspired design. Reach is shown per row and is never summed because overlap and measurement definitions are unknown.
 
 ## Run
 
-Requires Node.js 18 or newer. From the repository root:
+Requires Node.js 20.19 or newer for the Vite dashboard. From the repository root:
 
 ```sh
 node scripts/clean-inventory.mjs

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>SpendOptix | Inventory Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SpendOptix Inventory Explorer home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>spend<span class="brand-accent">optix</span></span>
+        <span class="brand-divider"></span>
+        <span class="brand-product">Inventory explorer</span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span> Sample workspace <span class="topbar-divider">·</span> India</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> DISCOVER INVENTORY</p>
+          <h1>Inventory overview</h1>
+          <p class="lede">Explore the sample supply, compare floor prices, and spot records that need validation.</p>
+        </div>
+        <div class="source-chip"><span class="source-icon" aria-hidden="true">↗</span><span><strong>Source data</strong><small>Planner console export · 16 records</small></span></div>
+      </section>
+
+      <section class="metric-grid" aria-label="Inventory summary">
+        <article class="metric-card metric-primary"><div class="metric-top"><span>Visible inventory</span><span class="metric-icon">▦</span></div><div class="metric-value" id="metric-visible">—</div><div class="metric-foot">of <span id="metric-total">—</span> source rows</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Needs review</span><span class="metric-icon warn-icon">!</span></div><div class="metric-value" id="metric-review">—</div><div class="metric-foot">rows with quality flags</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Median floor</span><span class="metric-icon price-icon">₹</span></div><div class="metric-value" id="metric-floor">—</div><div class="metric-foot">INR CPM · visible rows</div></article>
+        <article class="metric-card"><div class="metric-top"><span>Inventory types</span><span class="metric-icon type-icon">◫</span></div><div class="metric-value" id="metric-platforms">—</div><div class="metric-foot">web, mobile, and CTV</div></article>
+      </section>
+
+      <div class="data-caveat"><span class="caveat-mark">i</span><p><strong>Reach is not summed.</strong> The export has no measurement date or deduplication method, so totals could overstate unique audience.</p></div>
+
+      <section class="analysis-grid" aria-label="Inventory charts">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><p class="panel-kicker">SUPPLY MIX</p><h2>Records by platform</h2></div><span class="panel-icon">01</span></div>
+          <p class="panel-note">Count of visible rows, not unique publishers.</p>
+          <div id="platform-chart" class="bar-chart" role="img" aria-label="Inventory row count by platform"></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><p class="panel-kicker">PRICING</p><h2>Floor CPM distribution</h2></div><span class="panel-icon">02</span></div>
+          <p class="panel-note">INR per thousand impressions · visible rows</p>
+          <div id="floor-chart" class="floor-chart" role="img" aria-label="Inventory row count by floor CPM band"></div>
+        </article>
+      </section>
+
+      <section class="panel audience-panel">
+        <div class="audience-intro">
+          <p class="panel-kicker">AUDIENCE PROFILE · TV9 HINDI</p>
+          <h2>Who does this reach?</h2>
+          <p class="panel-note">Sample split for 18M stated reach. The percentages lack a date and methodology.</p>
+          <div class="audience-total"><span class="audience-dot"></span><span><strong>18M</strong><small>stated reach</small></span></div>
+        </div>
+        <div class="audience-groups" id="audience-groups" aria-label="TV9 Hindi audience percentage distribution"></div>
+        <p class="audience-warning"><span>!</span> Income bands add to 101%; likely rounding or a source error.</p>
+      </section>
+
+      <section class="inventory-section">
+        <div class="inventory-heading">
+          <div><p class="panel-kicker">INVENTORY CATALOG</p><h2>All inventory <span id="result-count" class="count-pill">—</span></h2></div>
+          <button id="reset-filters" class="reset-button" type="button">Reset filters <span aria-hidden="true">↺</span></button>
+        </div>
+        <div class="filter-toolbar" role="search" aria-label="Filter inventory">
+          <label class="search-field"><span class="search-symbol" aria-hidden="true">⌕</span><span class="sr-only">Search publisher or language</span><input id="search-input" type="search" placeholder="Search publisher or language" autocomplete="off"></label>
+          <label class="filter-field"><span class="sr-only">Platform</span><select id="platform-filter"><option value="">All platforms</option></select></label>
+          <label class="filter-field"><span class="sr-only">Media type</span><select id="media-filter"><option value="">All media types</option></select></label>
+          <label class="filter-field"><span class="sr-only">Review status</span><select id="quality-filter"><option value="">Any status</option><option value="review">Needs review</option><option value="clear">No flags</option></select></label>
+          <label class="sort-field"><span class="sr-only">Sort inventory</span><select id="sort-select"><option value="source_row">Sort: Source order</option><option value="floor_asc">Floor: Low to high</option><option value="floor_desc">Floor: High to low</option><option value="reach_desc">Reach: High to low</option></select></label>
+        </div>
+        <div class="table-meta"><span id="table-summary">Loading sample inventory…</span><span class="expand-hint"><span class="hint-dot"></span> Select a row to inspect data quality</span></div>
+        <div class="table-scroll">
+          <table class="inventory-table">
+            <thead><tr><th scope="col">Publisher / property</th><th scope="col">Platform</th><th scope="col">Media</th><th scope="col" class="number-cell">Reach, M</th><th scope="col" class="number-cell">Floor CPM</th><th scope="col">Language</th><th scope="col">Data status</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead>
+            <tbody id="inventory-body"><tr><td colspan="8" class="empty-cell">Loading data…</td></tr></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state" hidden><span class="empty-icon">⌕</span><strong>No inventory matches these filters</strong><span>Try changing or resetting the filters.</span></div>
+        <div id="load-error" class="load-error" hidden>Could not load the sample inventory. Start the project from its root with <code>npm run dev</code>.</div>
+      </section>
+
+      <footer class="page-footer"><span><span class="footer-mark">◈</span> SpendOptix inventory review</span><span>Sample values are unverified · Reach is not deduplicated</span></footer>
+    </main>
+  </body>
+</html>

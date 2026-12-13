@@ -1,13 +1,13 @@
 dimension,category,source_percent,arithmetic_check,planner_note
-gender,Male,62,part of 100%,Sum of genders is 100%; population, geography, date and methodology missing
-gender,Female,38,part of 100%,Sum of genders is 100%; population, geography, date and methodology missing
-age,18-24,18,part of 100%,Age bands sum to 100%; only age 18+ included? 18-24 starts at 18, but min age is not explicitly stated
-age,25-34,26,part of 100%,No confidence intervals, sample size, date or audience definition
-age,35-44,24,part of 100%,No confidence intervals, sample size, date or audience definition
-age,45-54,14,part of 100%,No confidence intervals, sample size, date or audience definition
+gender,Male,62,part of 100%,"Sum of genders is 100%; population, geography, date and methodology missing"
+gender,Female,38,part of 100%,"Sum of genders is 100%; population, geography, date and methodology missing"
+age,18-24,18,part of 100%,"Age bands sum to 100%; only age 18+ included? 18-24 starts at 18, but min age is not explicitly stated"
+age,25-34,26,part of 100%,"No confidence intervals, sample size, date or audience definition"
+age,35-44,24,part of 100%,"No confidence intervals, sample size, date or audience definition"
+age,45-54,14,part of 100%,"No confidence intervals, sample size, date or audience definition"
 age,55+,18,part of 100%,Open-ended top band prevents granular targeting
-income,Premium (₹1,00,000+),4,part of 101%,Income bands sum to 101% (rounding or source error); currency period and household/person basis missing
-income,Upper-Middle (₹60,000-99,999),12,part of 101%,Income bands sum to 101% (rounding or source error); currency period and household/person basis missing
-income,Middle (₹30,000-59,999),27,part of 101%,Income bands sum to 101% (rounding or source error); currency period and household/person basis missing
-income,Lower-Middle (₹15,000-29,999),33,part of 101%,Income bands sum to 101% (rounding or source error); currency period and household/person basis missing
-income,Value (under ₹15,000),25,part of 101%,Income bands sum to 101% (rounding or source error); currency period and household/person basis missing
+income,"Premium (₹1,00,000+)",4,part of 101%,"Income bands sum to 101% (rounding or source error); currency period and household/person basis missing"
+income,"Upper-Middle (₹60,000-99,999)",12,part of 101%,"Income bands sum to 101% (rounding or source error); currency period and household/person basis missing"
+income,"Middle (₹30,000-59,999)",27,part of 101%,"Income bands sum to 101% (rounding or source error); currency period and household/person basis missing"
+income,"Lower-Middle (₹15,000-29,999)",33,part of 101%,"Income bands sum to 101% (rounding or source error); currency period and household/person basis missing"
+income,Value (under ₹15,000),25,part of 101%,"Income bands sum to 101% (rounding or source error); currency period and household/person basis missing"

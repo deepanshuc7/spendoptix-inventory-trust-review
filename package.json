@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "clean": "node scripts/clean-inventory.mjs"
+    "clean": "node scripts/clean-inventory.mjs",
+    "dev": "node scripts/serve.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -1,0 +1,17 @@
+source_row,source_label,publisher,platform_type,environment,media_type,reach_m_source,floor_cpm_inr,languages_source,region,age,gender,reach_method,as_of,review_status,quality_flags
+1,JioHotstar,JioHotstar,Mobile,OTT app,Video,330,218,Hindi|English,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,DEVICE_REACH_OVERLAP_AND_MEASUREMENT_UNSPECIFIED|APPROVED_BUNDLE_AND_VIDEO_PLACEMENT_UNSPECIFIED
+2,JioHotstar,JioHotstar,CTV,CTV app,Video,130.4,260,Hindi|English,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,DEVICE_REACH_OVERLAP_AND_MEASUREMENT_UNSPECIFIED|APPROVED_BUNDLE_AND_VIDEO_PLACEMENT_UNSPECIFIED
+3,facebook.com,Facebook,Web,Web/mobile web,Display,315,80,English,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Normalized; unverified,NONE
+4,whatsapp.com,WhatsApp,Web,Web/mobile web,Display,45,150,English,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,DOMAIN_IDENTITY_AND_AD_SELLABILITY_UNVERIFIED
+5,Netflix,Netflix,CTV,CTV app,Video,30,650,Hindi|English,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,COUNTRY_AND_AD_TIER_NOT_CONFIRMED|APPROVED_BUNDLE_AND_VIDEO_PLACEMENT_UNSPECIFIED
+6,bhaskar.com,Dainik Bhaskar,Web,Web/mobile web,Display,31.5,60,Marathi,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,PUBLISHER_VARIANT_AND_REACH_OVERLAP_UNRESOLVED
+7,Dainik Bhaskar,Dainik Bhaskar,Mobile,Mobile app,Display,22.5,60,Hindi,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,PUBLISHER_VARIANT_AND_REACH_OVERLAP_UNRESOLVED
+8,Zee News,Zee News,Mobile,Mobile app,Display,9,60,Punjabi,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Normalized; unverified,NONE
+9,ndtv.com,NDTV,Web,Web/mobile web,Display,45,80,English,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,NDTV_VARIANT_AND_REACH_OVERLAP_UNRESOLVED|POSSIBLE_DUPLICATE_REACH_DO_NOT_SUM
+10,ndtv.in,NDTV,Web,Web/mobile web,Display,18,60,English,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,NDTV_VARIANT_AND_REACH_OVERLAP_UNRESOLVED|POSSIBLE_DUPLICATE_REACH_DO_NOT_SUM
+11,NDTV,NDTV,Mobile,Mobile app,Display,12.2,80,English|Hindi,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,NDTV_VARIANT_AND_REACH_OVERLAP_UNRESOLVED
+12,Way2News,Way2News,Mobile,Mobile app,Display,13.5,60,Telugu,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Normalized; unverified,NONE
+13,Way2News - Short News App,Way2News,Mobile,Mobile app,Video,10,60,Telugu|Tamil|Hindi,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,FORMAT_CONFLICTS_WITH_NEWS_APP_CONTEXT|APPROVED_BUNDLE_AND_VIDEO_PLACEMENT_UNSPECIFIED
+14,dailyhunt.in,Dailyhunt,Web,Web/mobile web,Display,13.5,60,Multilingual,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Normalized; unverified,NONE
+15,Roblox,Roblox,Mobile,Mobile app,Unknown,7.2,60,English,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Review required,FORMAT_CONFLICTS_WITH_VIDEO_APP_CONTEXT
+16,sarkariresult.com,Sarkari Result,Web,Web/mobile web,Display,27,60,Hindi,Not supplied,Not supplied,Not supplied,Not supplied,Not supplied,Normalized; unverified,NONE

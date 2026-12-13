@@ -52,6 +52,8 @@ const flagDescriptions = {
     "Verify domain ownership and that the inventory is ad eligible.",
   FORMAT_CONFLICTS_WITH_VIDEO_APP_CONTEXT:
     "Check that the listed media format matches this app inventory.",
+  FORMAT_CONFLICTS_WITH_NEWS_APP_CONTEXT:
+    "Check that the listed media format matches this news app inventory.",
   UPLOAD_UNVERIFIED:
     "Imported row. Verify its values and supply before activation.",
 };

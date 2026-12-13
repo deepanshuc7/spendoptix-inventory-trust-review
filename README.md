@@ -20,7 +20,11 @@ Open the local URL printed in the terminal (normally <http://localhost:4173>). I
 
 The React dashboard filters and sorts the inventory, shows platform counts and floor distributions, and visualizes the TV9 Hindi audience split. Reusable UI primitives follow the shadcn/ui component pattern and use Radix UI for accessible dialogs and selects. Reach is shown per row and is never summed because overlap and measurement definitions are unknown.
 
-Use **Upload data** in the header to load another inventory CSV for the current browser session. The uploader previews the row count and validates publisher and numeric floor values before replacing the table data. It supports the cleaned inventory columns and the supplied raw assignment columns; optional fields are marked `Not supplied`. Uploaded rows are treated as unverified. The TV9 Hindi audience panel continues to use the supplied audience split.
+Use **Upload data** in the header to load another inventory CSV for the current browser session. The uploader previews the row count and validates publisher and numeric floor values before replacing the table data. It supports the cleaned inventory columns and the supplied raw assignment columns; optional fields are marked `Not supplied`.
+
+Before applying an upload, optionally select **Clean data before using**. The preview reports changed rows and fields, shows example before-and-after values, and counts new review flags. Cleanup trims inconsistent spacing, standardizes recognized publisher, platform, environment, and media labels, normalizes language names and separators, and flags known inventory concerns and possible duplicate reach. It does not merge rows or sum reach. Leave cleanup unchecked to use the uploaded values without these transformations. Uploaded records remain unverified either way.
+
+Uploads are held in browser memory for the current page session; they do not overwrite the CSV files in `data/`. The TV9 Hindi audience panel continues to use the supplied audience split.
 
 ## Run
 
